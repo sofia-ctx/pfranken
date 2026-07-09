@@ -1,0 +1,18 @@
+schema: 1
+protocol: "1.0.0"
+version: "0.1.0"
+description: "Pragmatic FrankenPHP adapter — Symfony 8 + Doctrine 3 + FrankenPHP, Vertical Slices/CQRS/DDD"
+adapter:
+  kind: pragmatic-franken
+  root_key: PFRANKEN_ROOT
+  root_markers: [composer.json]
+  ext: [php]
+  layers:
+    - {name: Features,       match: ["src/Context/*/Features/**"]}
+    - {name: Entity,         match: ["src/Context/*/Entity/**"]}
+    - {name: Repository,     match: ["src/Context/*/Repository/**"]}
+    - {name: Reference,      match: ["src/Context/*/Reference/**"]}
+    - {name: Security,       match: ["src/Context/*/Security/**"]}
+    - {name: Shared,         match: ["src/Context/*/Shared/**"]}
+    - {name: Infrastructure, match: ["src/Context/*/Infrastructure/**"]}
+    - {name: SharedKernel,   match: ["src/SharedKernel/**"]}
