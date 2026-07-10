@@ -1,0 +1,37 @@
+version: 2
+project_name: pfranken
+
+# Publishes the pfranken plugin binaries to THIS repo's own releases, so
+# `sf plugin install https://github.com/sofia-ctx/pfranken` can fetch a
+# checksum-verified binary for the caller's OS/arch. No cross-repo PAT: the
+# workflow runs with the default GITHUB_TOKEN.
+#
+# Cut a release: push a semver tag `vX.Y.Z` (see README.md).
+
+builds:
+  - id: pfranken
+    main: ./cmd/pfranken
+    binary: pfranken
+    env:
+      - CGO_ENABLED=0
+    # Windows is deferred: the bare-binary asset name has no .exe slot yet, and
+    # sf's release-fetch expands the asset template to `pfranken_windows_amd64`
+    # (no extension). Pragmatic FrankenPHP dev is unix/FrankenPHP anyway.
+    goos: [linux, darwin]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w
+
+archives:
+  - id: pfranken
+    ids: [pfranken]
+    # BARE binaries, not tar.gz/zip: sf's release-fetch downloads the asset
+    # directly and chmod +x's it — it does NOT extract archives.
+    formats: [binary]
+    # MUST equal the plugin.yaml `release.asset` template "pfranken_{os}_{arch}"
+    # — goreleaser's {{.Os}}/{{.Arch}} equal runtime.GOOS/GOARCH. No version token.
+    name_template: "{{ .Binary }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  # sf downloads this from the same release and verifies the asset's sha256.
+  name_template: checksums.txt

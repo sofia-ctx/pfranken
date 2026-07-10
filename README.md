@@ -33,9 +33,25 @@ The last three are generic `sf` readers scoped to the project and grouped by the
 
 ## How it's built
 
-This plugin is a **hybrid**: a declarative `adapter:` block (root markers, `php` extension, the layer map — matching a Pragmatic FrankenPHP `AGENTS.md` directory map) plus an `exec:` binary that carries the Doctrine/Symfony/CQRS parsers. The binary's source is private; its compiled artifacts are published to this repo's releases (`pfranken_<os>_<arch>` + `checksums.txt`), which `sf plugin install` fetches by OS/arch.
+This plugin is a **hybrid**: a declarative `adapter:` block (root markers, `php` extension, the layer map — matching a Pragmatic FrankenPHP `AGENTS.md` directory map) plus an `exec:` binary that carries the Doctrine/Symfony/CQRS parsers. This repo is the binary's source: a self-contained Go module (`github.com/sofia-ctx/pfranken`) that imports sofia's public Go SDK (`github.com/sofia-ctx/sofia/pkg/...` — `php`, `matcher`, `walker`, `codectx`, `toon`, `emit`, `cliflags`, `strdist`) for PHP parsing and the shared CLI/output plumbing.
+
+```sh
+go build ./cmd/pfranken
+go test ./...
+```
 
 `PFRANKEN_ROOT` is an optional env escape hatch for pinning the project root; `--root` and sofia's session root always win.
+
+## Releasing
+
+Push a semver tag and CI builds and publishes the binaries to this repo's own releases — no cross-repo token needed, just the default `GITHUB_TOKEN`:
+
+```sh
+git tag vX.Y.Z
+git push origin vX.Y.Z
+```
+
+`.github/workflows/release.yml` runs `goreleaser release --clean` per `.goreleaser.yaml`, producing `pfranken_<os>_<arch>` + `checksums.txt` for linux/darwin × amd64/arm64, matching the `release.asset` template in `plugin.yaml`.
 
 ## Authoring your own adapter
 
