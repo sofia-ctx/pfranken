@@ -9,7 +9,7 @@ import (
 	"github.com/sofia-ctx/sofia/pkg/cliflags"
 )
 
-// NewCommand returns the `slice` Cobra command (`sf crm slice`).
+// NewCommand returns the `slice` Cobra command (`sf pfranken slice`).
 func NewCommand() *cobra.Command {
 	var (
 		rootFlag string
@@ -23,12 +23,12 @@ files: the command/query and its fields, the handler (message → result +
 deps), the result DTO, the HTTP route + roles, the slice's files, and
 whether it has a test.
 
-  sf crm slice CompleteTask
-  sf crm slice Sales/CompleteTask     # disambiguate by context`,
-		Args:         cliflags.ExactArgsHint(1, "slice needs a feature name; try: sf crm messages"),
+  sf pfranken slice CompleteTask
+  sf pfranken slice Sales/CompleteTask     # disambiguate by context`,
+		Args:         cliflags.ExactArgsHint(1, "slice needs a feature name; try: sf pfranken messages"),
 		SilenceUsage: true,
 	}
-	cmd.Flags().StringVar(&rootFlag, "root", "", "crm project root (overrides .env CRM_ROOT)")
+	cmd.Flags().StringVar(&rootFlag, "root", "", "project root (default: walk up to composer.json)")
 	cliflags.AttachFormatFlags(cmd, &format)
 	_ = cmd.RegisterFlagCompletionFunc("root", cliflags.DirOnly)
 

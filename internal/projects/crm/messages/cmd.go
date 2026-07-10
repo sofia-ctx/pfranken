@@ -9,7 +9,7 @@ import (
 	"github.com/sofia-ctx/sofia/pkg/cliflags"
 )
 
-// NewCommand returns the `messages` Cobra command (`sf crm messages`).
+// NewCommand returns the `messages` Cobra command (`sf pfranken messages`).
 func NewCommand() *cobra.Command {
 	var (
 		rootFlag string
@@ -22,12 +22,12 @@ func NewCommand() *cobra.Command {
 the result it returns — the command/query bus map. Answers "what handles
 XCommand" without grepping handlers.
 
-  sf crm messages
-  sf crm messages Deal        # filter by message/handler substring`,
+  sf pfranken messages
+  sf pfranken messages Deal        # filter by message/handler substring`,
 		Args:         cobra.MaximumNArgs(1),
 		SilenceUsage: true,
 	}
-	cmd.Flags().StringVar(&rootFlag, "root", "", "crm project root (overrides .env CRM_ROOT)")
+	cmd.Flags().StringVar(&rootFlag, "root", "", "project root (default: walk up to composer.json)")
 	cliflags.AttachFormatFlags(cmd, &format)
 	_ = cmd.RegisterFlagCompletionFunc("root", cliflags.DirOnly)
 

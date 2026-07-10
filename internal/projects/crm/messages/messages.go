@@ -1,4 +1,4 @@
-// Package messages implements `sf crm messages` — a map of the CQRS message
+// Package messages implements `sf pfranken messages` — a map of the CQRS message
 // bus: each #[AsMessageHandler] handler with the message it handles and the
 // result it returns. Answers "what handles XCommand / where does it go"
 // without grepping handlers by hand.

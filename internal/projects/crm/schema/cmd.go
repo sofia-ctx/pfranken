@@ -44,7 +44,7 @@ information_schema queries. Economy: docs/economy/crm-schema.md.`,
 		SilenceUsage: true,
 	}
 
-	cmd.Flags().StringVar(&rootFlag, "root", "", "crm project root (overrides .env CRM_ROOT)")
+	cmd.Flags().StringVar(&rootFlag, "root", "", "project root (default: walk up to composer.json)")
 	cmd.Flags().BoolVar(&list, "list", false, "list available entities (class, table, fields, path)")
 	cliflags.AttachFormatFlags(cmd, &format)
 	_ = cmd.RegisterFlagCompletionFunc("root", cliflags.DirOnly)

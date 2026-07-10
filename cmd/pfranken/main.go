@@ -1,4 +1,4 @@
-// Standalone pfranken binary. Assembles the crm project's tools (Doctrine +
+// Standalone pfranken binary. Assembles the project's tools (Doctrine +
 // Symfony + CQRS structural readers) into a single root so the public sofia
 // host can ship them as one hybrid plugin exec.
 package main

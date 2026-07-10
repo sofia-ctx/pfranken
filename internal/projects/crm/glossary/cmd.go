@@ -9,7 +9,7 @@ import (
 	"github.com/sofia-ctx/sofia/pkg/cliflags"
 )
 
-// NewCommand returns the `glossary` Cobra command (`sf crm glossary`).
+// NewCommand returns the `glossary` Cobra command (`sf pfranken glossary`).
 func NewCommand() *cobra.Command {
 	var (
 		rootFlag string
@@ -22,12 +22,12 @@ func NewCommand() *cobra.Command {
 backed enums (the domain's value vocabulary), and domain events. Helps
 keep Ubiquitous Language consistent and see context boundaries at a glance.
 
-  sf crm glossary
-  sf crm glossary --md`,
+  sf pfranken glossary
+  sf pfranken glossary --md`,
 		Args:         cobra.NoArgs,
 		SilenceUsage: true,
 	}
-	cmd.Flags().StringVar(&rootFlag, "root", "", "crm project root (overrides .env CRM_ROOT)")
+	cmd.Flags().StringVar(&rootFlag, "root", "", "project root (default: walk up to composer.json)")
 	cliflags.AttachFormatFlags(cmd, &format)
 	_ = cmd.RegisterFlagCompletionFunc("root", cliflags.DirOnly)
 

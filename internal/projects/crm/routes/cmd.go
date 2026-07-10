@@ -26,14 +26,14 @@ unlike debug:router it joins the authorization roles.
 
 An optional [filter] substring matches against path, name, or controller:
 
-  sf crm routes                  every route, sorted by path
-  sf crm routes /api/v1/users    only matching routes
-  sf crm routes --root /www/crm`,
+  sf pfranken routes                  every route, sorted by path
+  sf pfranken routes /api/v1/users    only matching routes
+  sf pfranken routes --root /www/project`,
 		Args:         cobra.MaximumNArgs(1),
 		SilenceUsage: true,
 	}
 
-	cmd.Flags().StringVar(&rootFlag, "root", "", "crm project root (overrides .env CRM_ROOT)")
+	cmd.Flags().StringVar(&rootFlag, "root", "", "project root (default: walk up to composer.json)")
 	cliflags.AttachFormatFlags(cmd, &format)
 	_ = cmd.RegisterFlagCompletionFunc("root", cliflags.DirOnly)
 

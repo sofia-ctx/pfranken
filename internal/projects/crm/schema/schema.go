@@ -1,4 +1,4 @@
-// Package schema implements `sf crm schema` — an offline table schema view
+// Package schema implements `sf pfranken schema` — an offline table schema view
 // sourced from a Doctrine ORM entity's mapping attributes (#[ORM\Column],
 // #[ORM\Table], #[ORM\Id], ...). No DB connection: the entity self-describes
 // table/columns/types. Analogue of `sf xcraft schema`, but attribute-driven
@@ -115,7 +115,7 @@ func Run(opts Options, w io.Writer) error {
 	return renderErr
 }
 
-// EntityInfo is one row of the entity catalog (`sf crm schema --list`).
+// EntityInfo is one row of the entity catalog (`sf pfranken schema --list`).
 type EntityInfo struct {
 	Class  string `json:"class"`
 	Table  string `json:"table"`
@@ -125,14 +125,14 @@ type EntityInfo struct {
 
 // RunList enumerates Doctrine entities under the project root and renders a
 // compact catalog (class, table, field count, path). It is the discovery entry
-// point — `sf crm schema` with no argument or `--list` — so an agent learns the
+// point — `sf pfranken schema` with no argument or `--list` — so an agent learns the
 // valid entity vocabulary in one call instead of guessing names and failing.
 func RunList(opts Options, w io.Writer) error {
 	tracker := calllog.Start("crm.schema", []string{"--format=" + opts.Format, "--list"})
 
 	infos, scanRoot := collectEntities(opts.Root)
 	if len(infos) == 0 {
-		err := fmt.Errorf("no Doctrine entity found under %s; try: sf crm schema --root <crm>", scanRoot)
+		err := fmt.Errorf("no Doctrine entity found under %s; try: sf pfranken schema --root <project>", scanRoot)
 		tracker.Finish(err)
 		return err
 	}
@@ -194,7 +194,7 @@ func collectEntities(root string) (infos []EntityInfo, scanRoot string) {
 func renderNotFound(opts Options, input string, w io.Writer, tracker *calllog.Tracker) error {
 	infos, scanRoot := collectEntities(opts.Root)
 	if len(infos) == 0 {
-		err := fmt.Errorf("no Doctrine entity found under %s; try: sf crm schema --root <crm>", scanRoot)
+		err := fmt.Errorf("no Doctrine entity found under %s; try: sf pfranken schema --root <project>", scanRoot)
 		tracker.Finish(err)
 		return err
 	}
@@ -351,7 +351,7 @@ func resolveEntity(root, input string) (string, error) {
 	want := lastSeg(input) // class short name if an FQCN was passed
 	refs, scanRoot := listEntities(root)
 	if len(refs) == 0 {
-		return "", fmt.Errorf("no Doctrine entity found under %s; try: sf crm schema --root <crm>", scanRoot)
+		return "", fmt.Errorf("no Doctrine entity found under %s; try: sf pfranken schema --root <project>", scanRoot)
 	}
 	// class-name match wins.
 	for _, r := range refs {

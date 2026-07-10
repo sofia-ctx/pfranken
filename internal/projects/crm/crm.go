@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 )
 
-// ResolveRoot returns the crm project root. Resolution order, most to least
+// ResolveRoot returns the project root. Resolution order, most to least
 // specific:
 //
 //  1. --root flag — explicit, always wins.
@@ -46,7 +46,7 @@ func ResolveRoot(flagValue string) (string, error) {
 }
 
 // detectRoot walks up from the current directory looking for a composer.json
-// (the crm project root marker). Returns "" if none is found.
+// (the project root marker). Returns "" if none is found.
 func detectRoot() string {
 	dir, err := os.Getwd()
 	if err != nil {
@@ -78,7 +78,7 @@ func validateRoot(p string) error {
 	// leaking into a child/fork) would be trusted blindly and crm tools would
 	// silently target the wrong tree instead of falling through to the cwd.
 	if m, err := os.Stat(filepath.Join(p, "composer.json")); err != nil || m.IsDir() {
-		return fmt.Errorf("%s is not a crm project (no composer.json)", p)
+		return fmt.Errorf("%s is not a pfranken project (no composer.json)", p)
 	}
 	return nil
 }

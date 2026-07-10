@@ -1,4 +1,4 @@
-// Package slice implements `sf crm slice` — a one-screen map of a vertical
+// Package slice implements `sf pfranken slice` — a one-screen map of a vertical
 // feature slice (CQRS over Messenger): the command/query and its fields, the
 // handler (message → result + deps), the result DTO, the HTTP route + roles,
 // the slice's files, and whether it has a test. Replaces reading the 5–6

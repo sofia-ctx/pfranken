@@ -1,4 +1,4 @@
-// Package routes implements `sf crm routes` — an offline map of the HTTP
+// Package routes implements `sf pfranken routes` — an offline map of the HTTP
 // API surface, sourced from #[Route] attributes on controllers joined with
 // the #[IsGranted] roles that protect them. No container, no debug:router,
 // no noise. See docs/economy/crm-routes.md.

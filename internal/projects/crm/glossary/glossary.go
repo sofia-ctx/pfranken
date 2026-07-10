@@ -1,4 +1,4 @@
-// Package glossary implements `sf crm glossary` — the domain vocabulary per
+// Package glossary implements `sf pfranken glossary` — the domain vocabulary per
 // bounded context: entities, backed enums (the domain's value vocabulary),
 // and domain events. Supports keeping Ubiquitous Language consistent
 // (crm critical rule / ADR-0012) and seeing context boundaries at a glance.

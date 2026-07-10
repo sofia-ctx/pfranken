@@ -1,4 +1,4 @@
-// Package usages answers "where is this symbol used?" across the crm source
+// Package usages answers "where is this symbol used?" across the source
 // tree in one call — grouped by bounded context and layer — instead of the
 // scattered grep drill-down that inflates an agent's turn count (the crm A/B
 // measured ~16 greps for one comprehension task; see docs/economy/crm-usages.md).

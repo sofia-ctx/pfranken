@@ -1,5 +1,5 @@
-// Package run implements `sf crm run` — runs a command inside the crm
-// Docker container and returns clean, compact output. The crm dev loop
+// Package run implements `sf pfranken run` — runs a command inside the
+// project's Docker container and returns clean, compact output. The dev loop
 // otherwise wraps every `docker compose exec -T app …` in the same
 // `| grep -ivE 'Module already loaded|[debug]|[info]'` ritual; this does it
 // once and propagates the command's exit code.
@@ -200,12 +200,12 @@ func lastNonEmpty(out string) string {
 	return ""
 }
 
-// Run executes `docker compose exec -T <service> <args...>` in the crm root,
-// filters noise from the combined output, and exits with the command's
+// Run executes `docker compose exec -T <service> <args...>` in the project
+// root, filters noise from the combined output, and exits with the command's
 // status code.
 func Run(opts Options, w io.Writer) error {
 	if len(opts.Args) == 0 {
-		return fmt.Errorf("nothing to run: sf crm run <command> (e.g. bin/console cache:clear)")
+		return fmt.Errorf("nothing to run: sf pfranken run <command> (e.g. bin/console cache:clear)")
 	}
 	tracker := calllog.Start("crm.run", append([]string{"--service=" + opts.Service}, opts.Args...))
 
