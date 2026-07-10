@@ -1,7 +1,19 @@
 schema: 1
 protocol: "1.0.0"
+min_sf: "1.1.0"
 version: "0.1.0"
-description: "Pragmatic FrankenPHP adapter — Symfony 8 + Doctrine 3 + FrankenPHP, Vertical Slices/CQRS/DDD"
+description: "Pragmatic FrankenPHP tools — Doctrine/Symfony/CQRS structure for the pfranken stack"
+exec: pfranken
+release:
+  asset: "pfranken_{os}_{arch}"
+commands:
+  - {path: schema,    short: "Offline table schema from a Doctrine ORM entity"}
+  - {path: routes,    short: "Offline HTTP route map from #[Route] + #[IsGranted]"}
+  - {path: slice,     short: "One-screen map of a vertical feature slice (CQRS)"}
+  - {path: messages,  short: "Map of the CQRS bus: message → handler → result"}
+  - {path: glossary,  short: "Domain vocabulary per bounded context (entities, enums, events)"}
+  - {path: usages,    short: "Where a class/symbol is used, grouped by context & layer"}
+  - {path: run,       short: "Run a command in the app container with noise stripped"}
 adapter:
   kind: pragmatic-franken
   root_key: PFRANKEN_ROOT

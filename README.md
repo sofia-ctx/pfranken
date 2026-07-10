@@ -1,51 +1,42 @@
-# pfranken — a sofia Tier-1 adapter for Pragmatic FrankenPHP
+# pfranken — a sofia plugin for Pragmatic FrankenPHP
 
-A zero-code [sofia](https://github.com/sofia-ctx/sofia) **Tier-1 adapter** that teaches `sf` the conventions of the [Pragmatic FrankenPHP](https://github.com/k2gl/pragmatic-franken) stack — Symfony 8 + Doctrine 3 + FrankenPHP, Vertical Slices / CQRS / DDD — so its project tools become layer-aware on any project built on that starter.
-
-It is a **reference adapter**: a single declarative `plugin.yaml` (`adapter:` block, no executable) that the `sf` host interprets in-process. Nothing to compile.
+A [sofia](https://github.com/sofia-ctx/sofia) plugin that gives `sf` first-class, structural tools for the [Pragmatic FrankenPHP](https://github.com/k2gl/pragmatic-franken) stack — Symfony 8 + Doctrine 3 + FrankenPHP, Vertical Slices / CQRS / DDD.
 
 ## Install
 
 ```sh
-sf plugin install https://github.com/sofia-ctx/pfranken
+sf plugin install https://github.com/sofia-ctx/pfranken   # requires sf >= 0.14
 ```
+
+`sf` fetches the prebuilt binary for your OS/arch from this repo's release, verified against `checksums.txt`. No build step, no toolchain.
 
 ## What you get
 
-Run from inside a Pragmatic FrankenPHP project (root is found by walking up to `composer.json`, or pass `--root`):
+Run from inside a Pragmatic FrankenPHP project (root found by walking up to `composer.json`, or pass `--root`):
 
 ```sh
-sf pfranken layers                 # list the declared layers
-sf pfranken layers src/Context/Sales/Features/CloseDeal/Application/CloseDealHandler.php
-                                   # → Features
-sf pfranken grep DealRepository    # tree search, hits grouped by architectural layer
-sf pfranken refs DealStage         # who defines/uses a symbol, grouped by layer
+# Structural readers (parse Doctrine/Symfony/CQRS via a PHP parser):
+sf pfranken schema <Entity>     # table schema from #[ORM\...] attributes, offline
+sf pfranken routes              # HTTP route map from #[Route] + #[IsGranted], offline
+sf pfranken slice <Feature>     # a vertical slice: message → handler → result → controller
+sf pfranken messages            # the CQRS bus: message → handler → result
+sf pfranken glossary            # domain vocabulary per bounded context
+sf pfranken usages <Symbol>     # where a symbol is used, grouped by context & layer
+
+# Zero-code, layer-aware (the declarative adapter half):
+sf pfranken layers              # the declared layers
+sf pfranken grep <pattern>      # tree search, hits grouped by architectural layer
+sf pfranken refs <symbol>       # who defines/uses a symbol, grouped by layer
 ```
 
-`grep`/`refs` here are the generic `sf` readers scoped to the project (`ext: php`) and grouped by the layer each hit falls in — the layer map below.
+The last three are generic `sf` readers scoped to the project and grouped by the layer map the adapter declares (`src/Context/<Ctx>/<segment>` → layer). They work even if the binary can't run; the structural readers need the fetched binary.
 
-## The conventions it encodes
+## How it's built
 
-```yaml
-root_markers: [composer.json]      # project root
-ext: [php]
-layers:                            # first match wins; mirrors the src/Context/<Ctx>/<segment> layout
-  Features        src/Context/*/Features/**        # the vertical slice (Application, EntryPoint, Domain, Infrastructure)
-  Entity          src/Context/*/Entity/**
-  Repository      src/Context/*/Repository/**
-  Reference       src/Context/*/Reference/**       # backed enums / reference data
-  Security        src/Context/*/Security/**
-  Shared          src/Context/*/Shared/**
-  Infrastructure  src/Context/*/Infrastructure/**  # context-level adapters
-  SharedKernel    src/SharedKernel/**
-```
+This plugin is a **hybrid**: a declarative `adapter:` block (root markers, `php` extension, the layer map — matching a Pragmatic FrankenPHP `AGENTS.md` directory map) plus an `exec:` binary that carries the Doctrine/Symfony/CQRS parsers. The binary's source is private; its compiled artifacts are published to this repo's releases (`pfranken_<os>_<arch>` + `checksums.txt`), which `sf plugin install` fetches by OS/arch.
 
-This matches the directory map in a Pragmatic FrankenPHP project's own `AGENTS.md`. `root_key: PFRANKEN_ROOT` is an optional env escape hatch for pinning the root; `--root` and `sofia`'s session root always win.
+`PFRANKEN_ROOT` is an optional env escape hatch for pinning the project root; `--root` and sofia's session root always win.
 
-## Scope
+## Authoring your own adapter
 
-This is the **declarative half** — root resolution, layer classification, and layer-aware `layers`/`grep`/`refs`, with zero code. The deeper structural commands (`schema` from Doctrine attributes, `routes` from Symfony `#[Route]`, `slice`, `messages`, `glossary`) need a PHP parser and ship as a separate executable plugin; this adapter is everything you get for free from the conventions alone.
-
-## Authoring your own
-
-This repo is a worked example of the sofia adapter format. To adapt `sf` to a different stack, copy `plugin.yaml`, change `root_markers`/`ext`/`layers` to your project's conventions, and `sf plugin install` it. See the [sofia adapter docs](https://github.com/sofia-ctx/sofia/blob/main/docs/adapters.md).
+The `adapter:` block here is a worked example of the sofia Tier-1 adapter format — copy it, change `root_markers`/`ext`/`layers` for your stack, and `sf plugin install` it (zero code, no binary needed). See the [sofia adapter docs](https://github.com/sofia-ctx/sofia/blob/main/docs/adapters.md).
