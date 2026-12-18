@@ -56,3 +56,12 @@ git push origin vX.Y.Z
 ## Authoring your own adapter
 
 The `adapter:` block here is a worked example of the sofia Tier-1 adapter format — copy it, change `root_markers`/`ext`/`layers` for your stack, and `sf plugin install` it (zero code, no binary needed). See the [sofia adapter docs](https://github.com/sofia-ctx/sofia/blob/main/docs/adapters.md).
+
+## Development
+
+Run `make verify` before opening a pull request. See [contributing](CONTRIBUTING.md)
+and [development and release checks](docs/development.md).
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
