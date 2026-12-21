@@ -33,6 +33,10 @@ The last three are generic `sf` readers scoped to the project and grouped by the
 
 ## How it's built
 
+Version 0.3 uses Sofia SDK 0.21 and requires Go 1.26 or later to build from
+source. The updated PHP parser supports PHP 8.5 syntax, including property
+hooks and promoted constructor properties.
+
 This plugin is a **hybrid**: a declarative `adapter:` block (root markers, `php` extension, the layer map — matching a Pragmatic FrankenPHP `AGENTS.md` directory map) plus an `exec:` binary that carries the Doctrine/Symfony/CQRS parsers. This repo is the binary's source: a self-contained Go module (`github.com/sofia-ctx/pfranken`) that imports sofia's public Go SDK (`github.com/sofia-ctx/sofia/pkg/...` — `php`, `matcher`, `walker`, `codectx`, `toon`, `emit`, `cliflags`, `strdist`) for PHP parsing and the shared CLI/output plumbing.
 
 ```sh
